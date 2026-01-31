@@ -1,0 +1,66 @@
+# ========================================
+# Docker Compose pour TaskMaster
+# ========================================
+
+version: '3.8'
+
+services:
+  # Service de l'application web
+  taskmaster:
+    # Nom du conteneur
+    container_name: taskmaster-app
+    
+    # Construire l'image à partir du Dockerfile local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Mapper le port 5000 du conteneur vers le port 5000 de l'hôte
+    # Format: "port_hôte:port_conteneur"
+    ports:
+      - "5000:5000"
+    
+    # Variables d'environnement
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    
+    # Volumes pour le développement (optionnel)
+    # Permet de modifier le code sans rebuild
+    # Décommenter pour le développement
+    # volumes:
+    #   - ./app.py:/app/app.py
+    #   - ./templates:/app/templates
+    #   - ./static:/app/static
+    
+    # Redémarrer automatiquement en cas d'erreur
+    restart: unless-stopped
+    
+    # Healthcheck pour vérifier que l'application fonctionne
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# ========================================
+# Configuration avec base de données (optionnel)
+# ========================================
+# Pour ajouter une base de données PostgreSQL, décommenter ci-dessous :
+
+#   db:
+#     image: postgres:15-alpine
+#     container_name: taskmaster-db
+#     environment:
+#       POSTGRES_USER: taskmaster
+#       POSTGRES_PASSWORD: taskmaster_password
+#       POSTGRES_DB: taskmaster_db
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#     ports:
+#       - "5432:5432"
+#     restart: unless-stopped
+
+# volumes:
+#   postgres_data:

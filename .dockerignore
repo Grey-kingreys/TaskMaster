@@ -1,0 +1,45 @@
+# ========================================
+# .dockerignore - Fichiers à exclure lors du build Docker
+# ========================================
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environnements virtuels
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation (optionnel - peut être utile dans l'image)
+# README.md
+# *.md
+
+# Tests
+tests/
+test_*.py
+
+# Logs
+*.log

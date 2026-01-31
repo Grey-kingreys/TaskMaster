@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster | To-Do List</title>
+    <!-- Lien vers le fichier CSS personnalisé -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Conteneur principal de l'application -->
+    <div class="container">
+        <!-- En-tête de l'application -->
+        <header>
+            <h1><i class="fas fa-tasks"></i> TaskMaster</h1>
+            <p class="subtitle">Gérez vos tâches efficacement</p>
+        </header>
+
+        <!-- Section de création de tâche -->
+        <div class="create-section">
+            <h2>Créer une nouvelle tâche</h2>
+            <!-- Formulaire de création (géré par JavaScript) -->
+            <form id="create-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="task-input" 
+                        placeholder="Entrez votre tâche ici..." 
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Section de filtrage et statistiques -->
+        <div class="stats-section">
+            <div class="stats">
+                <div class="stat-item">
+                    <i class="fas fa-list"></i>
+                    <span>Total: <strong id="total-tasks">0</strong></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>En cours: <strong id="pending-tasks">0</strong></span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Terminées: <strong id="completed-tasks">0</strong></span>
+                </div>
+            </div>
+            
+            <!-- Filtres -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Toutes</button>
+                <button class="filter-btn" data-filter="pending">En cours</button>
+                <button class="filter-btn" data-filter="completed">Terminées</button>
+            </div>
+        </div>
+
+        <!-- Section d'affichage des tâches -->
+        <div class="tasks-section">
+            <h2>Mes tâches</h2>
+            
+            <!-- Message si aucune tâche -->
+            <div id="empty-state" class="empty-state">
+                <i class="fas fa-clipboard-list"></i>
+                <p>Aucune tâche pour le moment</p>
+                <small>Créez votre première tâche ci-dessus</small>
+            </div>
+
+            <!-- Liste des tâches (générée dynamiquement) -->
+            <div id="tasks-container" class="tasks-list">
+                <!-- Les tâches seront ajoutées ici par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmation de suppression -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Confirmer la suppression</h3>
+            <p>Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+            <div class="modal-actions">
+                <button id="cancel-delete" class="btn btn-secondary">Annuler</button>
+                <button id="confirm-delete" class="btn btn-danger">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de modification de tâche -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-edit"></i> Modifier la tâche</h3>
+            <form id="edit-form">
+                <input 
+                    type="text" 
+                    id="edit-input" 
+                    placeholder="Nouvelle description..." 
+                    required
+                >
+                <div class="modal-actions">
+                    <button type="button" id="cancel-edit" class="btn btn-secondary">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Zone de notification (messages de succès/erreur) -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Lien vers le fichier JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
